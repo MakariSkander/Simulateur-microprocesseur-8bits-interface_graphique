@@ -19,25 +19,16 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Header\CAssembleur.h">
+    <ClInclude Include="Header\Bus.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Header\CBus.h">
+    <ClInclude Include="Header\CAssembleur.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Header\CChargeur.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Header\CLedIndicator.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Header\CPortEntree.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Header\CPortSortie.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Header\CTimer8.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Header\framework.h">
@@ -47,6 +38,15 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Header\pch.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Header\Peripherique.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Header\PortEntree.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Header\PortSortie.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Header\Processeur.h">
@@ -64,15 +64,18 @@
     <ClInclude Include="Header\targetver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Header\Timer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="Header\Types.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Source\CAssembleur.cpp">
+    <ClCompile Include="Source\Bus.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Source\CBus.cpp">
+    <ClCompile Include="Source\CAssembleur.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Source\CChargeur.cpp">
@@ -81,16 +84,13 @@
     <ClCompile Include="Source\CLedIndicator.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Source\CPortEntree.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\CPortSortie.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\CTimer8.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="Source\pch.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\PortEntree.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\PortSortie.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Source\Processeur.cpp">
@@ -100,6 +100,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Source\simulation_AppDlg.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Timer.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

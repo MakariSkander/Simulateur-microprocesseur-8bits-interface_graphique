@@ -17,17 +17,20 @@ puis *Générer → Régénérer la solution* et **F5**.
 
 | Partie | Fichiers | Rôle |
 |---|---|---|
-| A – Processeur | `Processeur.h/.cpp`, `IBus.h` | CPU 8 bits : R0–R7, PC, SP, indicateurs Z/C/N, 17 instructions, interruptions |
+| Processeur | `Processeur.h/.cpp`, `IBus.h` | CPU 8 bits : R0–R7, PC, SP, indicateurs Z/C/N, 17 instructions, interruptions |
 | Assembleur | `CAssembleur.h/.cpp` | Fichier `.asm` → code machine (3 octets par instruction) |
-| B – Périphériques et bus | `CBus.h/.cpp`, `CPortSortie`, `CPortEntree`, `CTimer8`, `Types.h` | Implémente `IBus` : LEDs, interrupteurs, timer ; mémoire provisoire (tableau) |
-| Interface | `simulation_AppDlg.h/.cpp`, `CLedIndicator`, `CChargeur`, `simulationApp.rc` | Fenêtre, thread d'exécution, chargement, affichage |
+| Bus, mémoire et périphériques (Wassim) | `Bus.h/.cpp`, `Peripherique.h`, `PortSortie.h/.cpp`, `PortEntree.h/.cpp`, `Timer.h/.cpp` | `CBus` implémente `IBus` : RAM 256 octets, LEDs (0x80), interrupteurs (0x81), timer (0x82–0x83) |
+| Interface graphique (Skandar et Ahmed) | `simulation_AppDlg.h/.cpp`, `CLedIndicator.h/.cpp`, `CChargeur.h/.cpp`, `Types.h`, `simulationApp.rc` | Fenêtre, thread d'exécution, chargement des programmes, affichage |
 
-**Mémoire :** il n'y a pas encore de simulation de la mémoire. Pour pouvoir tester, `CBus` utilise un simple tableau de 256 octets (`uint8_t Memoire[256]`). Il sera remplacé par la vraie simulation de la mémoire (Ousseme et Wassim) dès qu'elle sera prête.
-
-Les fichiers de l'équipe (`Processeur.*`, `IBus.h`, `CAssembleur.*`) sont **inchangés**.
+Les fichiers des autres parties sont repris **sans modification** depuis le dépôt
+[Assembleur_Projet_M1EEA](https://github.com/castor-junior/Assembleur_Projet_M1EEA).
 Ils sont compilés sans en-tête précompilé (réglage du projet), donc pas besoin d'y ajouter `#include "pch.h"`.
+Pour les mettre à jour : remplacer le fichier dans `Header/` ou `Source/` et recompiler.
 
-## Carte mémoire (contrat `IBus.h`)
+**Mémoire :** la RAM de 256 octets est simulée dans `CBus` (`m_ram`). Si une simulation de la mémoire
+plus complète est ajoutée plus tard, elle se branchera dans `CBus` sans toucher à l'interface.
+
+## Carte mémoire (contrat `IBus.h`, adresses dans `Peripherique.h`)
 
 | Adresse | Rôle |
 |---|---|

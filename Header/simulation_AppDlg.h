@@ -9,7 +9,7 @@
 #include <mutex>
 #include <atomic>
 #include "CLedIndicator.h"
-#include "CBus.h"
+#include "Bus.h"           // partie B (Wassim) : memoire + peripheriques
 #include "Processeur.h"
 
 // Message envoye par le thread d'execution vers l'interface
@@ -34,7 +34,7 @@ protected:
     HICON m_hIcon;
 
     // ---------- Simulation (partagee entre l'IHM et le thread) ----------
-    CBus                    m_bus;             // memoire + peripheriques (partie B, contrat IBus)
+    CBus                    m_bus;             // memoire + peripheriques (partie B, implemente IBus)
     CProcesseur             m_cpu;             // processeur de l'equipe (partie A)
     std::set<unsigned char> m_pointsArret;
     std::mutex              m_mutexSim;        // protege m_bus, m_cpu et m_pointsArret

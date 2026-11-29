@@ -410,9 +410,8 @@ void CsimulationAppDlg::OnBnClickedRAZ()
     ArreterExecution();
     {
         std::lock_guard<std::mutex> verrou(m_mutexSim);
-        m_bus.RAZ();                                        // memoire + peripheriques a zero
-        m_bus.ChargerProgramme(m_codeProgramme);            // on recharge le programme
-        m_bus.PortEntree().FixeDepuisIHM(LireEntrees());    // garder l'etat des checkboxes
+        m_bus.Charger(m_codeProgramme);                     // memoire + peripheriques a zero, puis code en 0x00
+        m_bus.Entree().DefinirValeur(LireEntrees());    // garder l'etat des checkboxes
         m_cpu.Reset();                                      // registres, PC, SP, indicateurs
     }
     m_arretPA = false;
@@ -480,7 +479,7 @@ void CsimulationAppDlg::OnEntreeModifiee(UINT /*nID*/)
     unsigned char valeur = LireEntrees();                // lecture IHM hors verrou
     {
         std::lock_guard<std::mutex> verrou(m_mutexSim);  // le thread lit l'entree en parallele
-        m_bus.PortEntree().FixeDepuisIHM(valeur);
+        m_bus.Entree().DefinirValeur(valeur);
     }
     RafraichirAffichage();                               // l'afficheur ENTREE suit tout de suite
 }
@@ -536,11 +535,11 @@ void CsimulationAppDlg::RafraichirAffichage()
     std::string messageErreur;
     {
         std::lock_guard<std::mutex> verrou(m_mutexSim);
-        sortie  = m_bus.PortSortie().Lire();
-        entree  = m_bus.PortEntree().Lire();
-        periode = m_bus.Timer().LirePeriode();
+        sortie  = m_bus.Sortie().Valeur();
+        entree  = m_bus.Entree().Valeur();
+        periode = m_bus.Timer().Periode();
         timerActif = m_bus.Timer().EstActif();
-        nbIT    = m_bus.Timer().LireNbInterruptions();
+        nbIT    = m_bus.Timer().Compteur();
         pc = m_cpu.PC();
         sp = m_cpu.SP();
         for (int i = 0; i < 8; i++)

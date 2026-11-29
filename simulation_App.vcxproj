@@ -187,41 +187,56 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Header\Bus.h" />
     <ClInclude Include="Header\CAssembleur.h" />
-    <ClInclude Include="Header\CBus.h" />
     <ClInclude Include="Header\CChargeur.h" />
     <ClInclude Include="Header\CLedIndicator.h" />
-    <ClInclude Include="Header\CPortEntree.h" />
-    <ClInclude Include="Header\CPortSortie.h" />
-    <ClInclude Include="Header\CTimer8.h" />
     <ClInclude Include="Header\framework.h" />
     <ClInclude Include="Header\IBus.h" />
     <ClInclude Include="Header\pch.h" />
+    <ClInclude Include="Header\Peripherique.h" />
+    <ClInclude Include="Header\PortEntree.h" />
+    <ClInclude Include="Header\PortSortie.h" />
     <ClInclude Include="Header\Processeur.h" />
     <ClInclude Include="Header\Resource.h" />
     <ClInclude Include="Header\simulation_App.h" />
     <ClInclude Include="Header\simulation_AppDlg.h" />
     <ClInclude Include="Header\targetver.h" />
+    <ClInclude Include="Header\Timer.h" />
     <ClInclude Include="Header\Types.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Source\Bus.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="Source\CAssembleur.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Source\CBus.cpp" />
     <ClCompile Include="Source\CChargeur.cpp" />
     <ClCompile Include="Source\CLedIndicator.cpp" />
-    <ClCompile Include="Source\CPortEntree.cpp" />
-    <ClCompile Include="Source\CPortSortie.cpp" />
-    <ClCompile Include="Source\CTimer8.cpp" />
     <ClCompile Include="Source\pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Source\PortEntree.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Source\PortSortie.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Source\Processeur.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
@@ -231,6 +246,12 @@
     </ClCompile>
     <ClCompile Include="Source\simulation_App.cpp" />
     <ClCompile Include="Source\simulation_AppDlg.cpp" />
+    <ClCompile Include="Source\Timer.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="simulationApp.rc" />
