@@ -18,7 +18,7 @@ puis *Générer → Régénérer la solution* et **F5**.
 | Partie | Fichiers | Rôle |
 |---|---|---|
 | Processeur | `Processeur.h/.cpp`, `IBus.h` | CPU 8 bits : R0–R7, PC, SP, indicateurs Z/C/N, 17 instructions, interruptions |
-| Assembleur | `CAssembleur.h/.cpp` | Fichier `.asm` → code machine (3 octets par instruction) |
+| Assembleur (Kevin)| `CAssembleur.h/.cpp` | Fichier `.asm` → code machine (3 octets par instruction) |
 | Bus, mémoire et périphériques (Wassim) | `Bus.h/.cpp`, `Peripherique.h`, `PortSortie.h/.cpp`, `PortEntree.h/.cpp`, `Timer.h/.cpp` | `CBus` implémente `IBus` : RAM 256 octets, LEDs (0x80), interrupteurs (0x81), timer (0x82–0x83) |
 | Interface graphique (Skandar et Ahmed) | `simulation_AppDlg.h/.cpp`, `CLedIndicator.h/.cpp`, `CChargeur.h/.cpp`, `Types.h`, `simulationApp.rc` | Fenêtre, thread d'exécution, chargement des programmes, affichage |
 
