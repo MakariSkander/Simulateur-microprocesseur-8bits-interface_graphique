@@ -63,5 +63,5 @@ et l'instruction courante avec sa ligne dans le fichier source.
 | `copie_entrees.asm` | Les LEDs recopient les cases cochées |
 | `chenillard.asm` | Une LED qui se déplace de 0 à 7 en boucle |
 | `timer_interruption.asm` | Les LEDs comptent en binaire grâce aux interruptions du timer |
-| `test.asm` | Programme de l'assembleur, se termine par HALT |
+| `test.asm` | Programme de l'assembleur, se termine par HALT, réserver au test de l'assembleur seul |
 | `erreur_exemple.asm` | Programme faux : affiche les erreurs d'assemblage |
